@@ -237,6 +237,7 @@ body {
     --unrounding: off;          /* keep rounded corners */
     --background-image: off;    /* Hinno draws its own picture (section 2) */
     --remove-bg-layer: on;      /* clear the app frame so the picture shows between panels */
+    --ascii-loader: off;        /* Discord's own loading screen, not system24's ASCII one */
 }
 
 
