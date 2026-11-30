@@ -11,7 +11,8 @@
    keeps working after Discord updates. Do NOT also enable system24 itself. */
 @import url('https://refact0r.github.io/system24/build/system24.css');
 
-/* Chat avatars that shrink with the text: smaller-avatars (this repo). */
+/* Chat avatars that shrink with the text: smaller-avatars
+   (https://github.com/HinnoNguyen/smaller-avatars) */
 @import url('https://cdn.jsdelivr.net/gh/HinnoNguyen/smaller-avatars@main/smaller-avatars.css');
 
 /*
@@ -37,6 +38,7 @@
 
   - Layout: system24 by refact0r — https://github.com/refact0r/system24
     (built on midnight-discord, also by refact0r — https://github.com/refact0r/midnight-discord)
+  - Avatars: smaller-avatars — https://github.com/HinnoNguyen/smaller-avatars
   - Font: Monaspace by GitHub Next — https://monaspace.githubnext.com
     (SIL Open Font License, served by jsDelivr)
   - Background art (seen in my setup and the screenshots): by kazari_tayu —
@@ -312,8 +314,8 @@ html {
     font-size: var(--hinno-font-size) !important;
 }
 
-/* Chat avatars: 2.5rem = Discord's proportions at our text size, so
-   avatars shrink together with --hinno-font-size. */
+/* Chat avatars (smaller-avatars, imported at the top): 2.5rem = Discord's
+   proportions at our text size, so avatars shrink with --hinno-font-size. */
 :root {
     --smaller-avatars-size: 2.5rem;
 }
@@ -353,6 +355,12 @@ html {
 .title_z_gUBg .titleWrapper_ybUK7Z,
 .title_z_gUBg .titleWrapper_ybUK7Z * {
     font-size: var(--hinno-sidebar-font-size) !important;
+}
+
+/* "NEW" unread-messages divider: accent color instead of system24's red
+   (mute/deafen buttons and notification badges stay red) */
+.divider_SY_P2T {
+    --divider-color: var(--hinno-accent) !important;
 }
 
 /* Channel header: wider search bar */

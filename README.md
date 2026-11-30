@@ -39,6 +39,10 @@ Use a `rem` value to make avatars follow your text size. For example, `2.5rem` k
 
 [`examples/Hinno.theme.css`](examples/Hinno.theme.css) is a full theme that uses this snippet. It's built on [system24](https://github.com/refact0r/system24) with rounded panels, the Monaspace font and smaller text. Avatars are set to `2.5rem`, so they shrink together with the text.
 
+![Hinno theme preview](assets/hinno-preview.jpg)
+
+*The background picture in this screenshot is art by [kazari_tayu](https://x.com/kazari_tayu/status/1684955355540037632). It isn't included in the theme. Set `--hinno-background` to a picture URL of your own.*
+
 ## How it works
 
 Discord calculates the whole cozy message layout (avatar, avatar decoration, reply line and message indent) from two variables: `--chat-avatar-size` and `--custom-message-avatar-size`. This snippet sets both of them, so every part stays in proportion.
