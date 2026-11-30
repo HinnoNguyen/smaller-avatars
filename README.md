@@ -50,6 +50,11 @@ Discord's own font-size slider switches to fixed avatar sizes below 16px. The sn
 - Only affects **cozy** message display. Compact mode doesn't show chat avatars.
 - When Discord renames its CSS classes, the slider-specific part may need an update. The main part only uses variables and is unaffected. Please open an issue if something looks off.
 
+## Credits
+
+- Background art in the screenshots: by [kazari_tayu](https://x.com/kazari_tayu/status/1684955355540037632). The artwork is not part of this repository, and all rights belong to the artist.
+- The example theme also uses [system24](https://github.com/refact0r/system24) and [midnight-discord](https://github.com/refact0r/midnight-discord) by refact0r, and the [Monaspace](https://monaspace.githubnext.com) font by GitHub Next. See [`examples/Hinno.theme.css`](examples/Hinno.theme.css).
+
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). This covers the CSS in this repository only, not the artwork above.
