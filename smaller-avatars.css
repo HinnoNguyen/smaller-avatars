@@ -1,0 +1,45 @@
+/*
+ * Smaller Avatars — core rules
+ * https://github.com/HinnoNguyen/smaller-avatars
+ *
+ * Import this file, then set --smaller-avatars-size (see smaller-avatars.theme.css).
+ */
+
+/*
+  Discord builds the whole cozy message layout from two variables:
+  the avatar, its decoration, the reply line ("spine") and the left
+  indent of the message text are all calculated from them. Changing
+  just these two keeps everything lined up.
+*/
+:root {
+    --chat-avatar-size: var(--smaller-avatars-size, 32px) !important;
+    --custom-message-avatar-size: var(--smaller-avatars-size, 32px) !important;
+}
+
+/*
+  When you shrink text with Discord's own font-size slider (below 16px),
+  Discord switches to fixed sizes (2.5rem avatars). Point those back at the
+  variables so your size still applies.
+*/
+.a11y-font-scaled-down .avatar_2i8Bfm:not(.compact_2i8Bfm) {
+    width: var(--chat-avatar-size) !important;
+    height: var(--chat-avatar-size) !important;
+    inset-inline-start: var(--custom-message-margin-horizontal) !important;
+}
+.a11y-font-scaled-down .avatarDecoration_2i8Bfm:not(.compact_2i8Bfm) {
+    width: var(--custom-message-avatar-decoration-size) !important;
+    height: var(--custom-message-avatar-decoration-size) !important;
+    inset-inline-start: calc(var(--custom-message-margin-horizontal) - (var(--custom-message-avatar-decoration-size) - var(--custom-message-avatar-size)) / 2) !important;
+}
+.a11y-font-scaled-down .cozy_2i8Bfm.wrapper_2i8Bfm,
+.a11y-font-scaled-down .cozy_2i8Bfm.wrapper_2i8Bfm .header_2i8Bfm {
+    padding-inline-start: var(--custom-message-margin-left-content-cozy) !important;
+}
+.a11y-font-scaled-down .cozy_2i8Bfm .header_2i8Bfm {
+    margin-inline-start: calc(var(--custom-message-margin-left-content-cozy) * -1) !important;
+}
+.a11y-font-scaled-down .cozy_2i8Bfm .messageSpine_2i8Bfm::before,
+.a11y-font-scaled-down .cozy_2i8Bfm .repliedMessageClickableSpine_2i8Bfm {
+    --chat-avatar-size: var(--smaller-avatars-size, 32px) !important;
+    --gutter: var(--custom-message-margin-horizontal) !important;
+}

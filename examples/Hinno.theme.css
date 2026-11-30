@@ -1,0 +1,398 @@
+/**
+ * @name Hinno
+ * @description Rounded system24 panels in deep navy, over a background picture.
+ * @version 0.9.0
+ * @author Hinno
+ * @source https://github.com/HinnoNguyen/smaller-avatars/tree/main/examples
+ */
+
+/* Layout: system24 by refact0r (https://github.com/refact0r/system24).
+   It is kept up to date with Discord's class names, so the panel layout
+   keeps working after Discord updates. Do NOT also enable system24 itself. */
+@import url('https://refact0r.github.io/system24/build/system24.css');
+
+/* Chat avatars that shrink with the text: smaller-avatars (this repo). */
+@import url('https://cdn.jsdelivr.net/gh/HinnoNguyen/smaller-avatars@main/smaller-avatars.css');
+
+/*
+==> About <==
+
+  - Layout: system24's separated, labelled panels (nav, channels, chat,
+    members, user, input) — but with rounded corners.
+  - Picture: an optional background picture behind the whole app
+    (set --hinno-background below).
+  - Color: panels are tinted with one base color (#212430 by default),
+    letting the picture show through. Darker shades are made automatically
+    for the channel list, server list and menus.
+
+  Performance notes (why the CSS looks the way it does):
+  - system24's "unrounding" mode is turned off: besides squaring corners,
+    it restyles every element of the app, which is its heaviest part.
+  - The picture is one fixed layer with no filter, so scrolling doesn't
+    repaint it.
+  - The stored picture is only defined on that layer, not on :root, so it
+    isn't carried through every element of the app.
+*/
+
+
+/*
+==> Settings <==
+*/
+
+:root {
+
+/*  Base color — change this one value and every shade follows */
+
+--hinno-color: #212430 ;
+
+
+/*  How much the color covers the picture on panels (channel list, chat, members)
+/*  -  100% = solid color, picture hidden (fastest) | lower = more picture shows through */
+
+--hinno-panel-opacity: 65% ;
+
+
+/*  Background picture
+/*  -  url(https://...) = a picture from the web (i.imgur.com, cdn.discordapp.com, ...)
+/*  -  none = no picture (fastest) */
+
+--hinno-background: none ;
+
+
+/*  Picture adjustments
+/*  -  opacity: 1 = full picture, lower = fades into the base color, 0 = hidden
+/*  -  tint: how much of the base color is laid over the picture | 0% = none
+/*  -  position: which part stays visible when the window crops it (center | left | right | top | bottom) */
+
+--hinno-background-opacity: 0.4 ;
+--hinno-background-tint: 20% ;
+--hinno-background-position: center ;
+
+
+/*  Accent color (links, mentions, selected things, panel border on hover) */
+
+--hinno-accent: #89b4fa ;
+
+
+/*  Panels
+/*  -  radius: how round the panel corners are | 0px = square like system24
+/*  -  gap: space between panels */
+
+--hinno-radius: 14px ;
+--hinno-gap: 12px ;
+
+
+/*  Panel labels (nav, channels, chat ...) | on / off */
+
+--hinno-labels: on ;
+--hinno-label-size: 12px ;
+
+
+/*  Font (Monaspace by GitHub Next — https://monaspace.githubnext.com)
+/*  -  "Monaspace Neon"    : neo-grotesque, clean (default)
+/*  -  "Monaspace Argon"   : humanist, softer
+/*  -  "Monaspace Xenon"   : slab serif
+/*  -  "Monaspace Radon"   : handwriting
+/*  -  "Monaspace Krypton" : mechanical, techy
+/*  -  "gg sans"           : Discord's normal font
+/*  Only the fonts you pick are downloaded (once, then cached). */
+
+--hinno-font: "Monaspace Argon" ;
+--hinno-font-code: "Monaspace Argon" ;
+
+
+/*  Text size | Discord's normal size is 16px. Monospace letters are wide,
+/*  so a slightly smaller size looks about the same as Discord's normal font. */
+
+--hinno-font-size: 13px ;
+
+
+/*  Text size in the left column (server name, channel names, user panel).
+/*  Discord fixes these at 16px, so they need their own setting. */
+
+--hinno-sidebar-font-size: 14px ;
+
+
+/*  Size of the boxes above your name (activity, voice connected)
+/*  -  1 = Discord's size | 0.875 = 16px text becomes 14px */
+
+--hinno-user-panel-scale: 0.875 ;
+
+
+/*  Text size of profile bios */
+
+--hinno-bio-font-size: 13px ;
+
+
+/*  Search bar width in the channel header (Discord's is about 300px) */
+
+--hinno-search-width: 420px ;
+
+}
+
+
+/*
+==> 1. Colors <==
+
+  !important is needed because Discord sets these variables on the same
+  elements with more specific selectors.
+*/
+
+.theme-dark,
+.theme-darker,
+.theme-midnight {
+    --hinno-shade-0: var(--hinno-color);                                  /* chat */
+    --hinno-shade-1: color-mix(in srgb, var(--hinno-color) 88%, black);   /* channel & member list */
+    --hinno-shade-3: color-mix(in srgb, var(--hinno-color) 66%, black);   /* menus, popouts, modals */
+    --hinno-shade-input: color-mix(in srgb, var(--hinno-color) 82%, black);
+
+    /* see-through versions for panels */
+    --hinno-panel-0: color-mix(in srgb, var(--hinno-shade-0) var(--hinno-panel-opacity), transparent);
+    --hinno-panel-1: color-mix(in srgb, var(--hinno-shade-1) var(--hinno-panel-opacity), transparent);
+    --hinno-panel-input: color-mix(in srgb, var(--hinno-shade-input) var(--hinno-panel-opacity), transparent);
+
+    /* outermost frame (title bar, server list): clear, shows the tinted picture */
+    --background-base-lowest: transparent !important;
+    --background-tertiary: transparent !important;
+    --bg-base-tertiary: transparent !important;
+
+    /* channel list, member list */
+    --background-base-lower: var(--hinno-panel-1) !important;
+    --background-secondary: var(--hinno-panel-1) !important;
+    --background-secondary-alt: var(--hinno-panel-1) !important;
+    --bg-base-secondary: var(--hinno-panel-1) !important;
+
+    /* chat */
+    --background-base-low: var(--hinno-panel-0) !important;
+    --background-primary: var(--hinno-panel-0) !important;
+    --bg-base-primary: var(--hinno-panel-0) !important;
+    --chat-background-default: var(--hinno-panel-0) !important;
+
+    /* inputs */
+    --channeltextarea-background: var(--hinno-panel-input) !important;
+    --input-background: var(--hinno-panel-input) !important;
+
+    /* floating things: menus, popouts, profile cards, modals — kept solid for readability */
+    --background-floating: var(--hinno-shade-3) !important;
+    --background-surface-high: var(--hinno-shade-3) !important;
+    --background-surface-higher: var(--hinno-shade-3) !important;
+    --background-surface-highest: var(--hinno-shade-3) !important;
+    --bg-overlay-floating: var(--hinno-shade-3) !important;
+    --bg-surface-overlay: var(--hinno-shade-3) !important;
+    --modal-background: var(--hinno-shade-3) !important;
+    --modal-footer-background: var(--hinno-shade-3) !important;
+
+    /* panel corners */
+    --radius-lg: var(--hinno-radius) !important;
+}
+
+/* system24 / midnight palette, derived from the base color.
+   (Defined after system24's own palette, so these win.) */
+:root {
+    --bg-4: color-mix(in srgb, var(--hinno-color) 88%, black);   /* main background */
+    --bg-3: var(--hinno-color);                                   /* secondary elements */
+    --bg-2: color-mix(in srgb, var(--hinno-color) 90%, white);   /* dark buttons */
+    --bg-1: color-mix(in srgb, var(--hinno-color) 82%, white);   /* dark buttons, pressed */
+
+    /* text: soft blue-grey whites, bright enough to read over the picture */
+    --text-0: color-mix(in srgb, var(--hinno-color) 88%, black); /* text on accent buttons */
+    --text-1: #f3f4f9;
+    --text-2: #e0e3ee;
+    --text-3: #c8ccda;
+    --text-4: #9da3b9;
+    --text-5: #7c829a;
+
+    --accent-1: color-mix(in srgb, var(--hinno-accent) 80%, white);
+    --accent-2: var(--hinno-accent);
+    --accent-3: color-mix(in srgb, var(--hinno-accent) 88%, black);
+    --accent-4: color-mix(in srgb, var(--hinno-accent) 78%, black);
+    --accent-5: color-mix(in srgb, var(--hinno-accent) 68%, black);
+
+    --hover: color-mix(in srgb, white 6%, transparent);
+    --active: color-mix(in srgb, white 11%, transparent);
+    --active-2: color-mix(in srgb, white 16%, transparent);
+    --border-hover: var(--accent-2);
+}
+
+/* system24 options */
+body {
+    --font: var(--hinno-font);
+    --code-font: var(--hinno-font-code);
+    font-weight: 400;
+
+    --gap: var(--hinno-gap);
+    --panel-labels: var(--hinno-labels);
+    --unrounding: off;          /* keep rounded corners */
+    --background-image: off;    /* Hinno draws its own picture (section 2) */
+    --remove-bg-layer: on;      /* clear the app frame so the picture shows between panels */
+}
+
+
+/*
+==> 2. Background picture <==
+*/
+
+/* html keeps the base color (the picture fades into it); body and the app
+   must be clear, otherwise they would paint over the picture layer */
+html {
+    background: var(--hinno-color) !important;
+}
+
+body,
+#app-mount {
+    background: transparent !important;
+}
+
+/* One fixed, filter-free layer: the GPU composites it once and reuses it */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(
+            color-mix(in srgb, var(--hinno-color) var(--hinno-background-tint), transparent),
+            color-mix(in srgb, var(--hinno-color) var(--hinno-background-tint), transparent)
+        ),
+        var(--hinno-background, none);
+    background-size: cover;
+    background-position: var(--hinno-background-position);
+    background-repeat: no-repeat;
+    opacity: var(--hinno-background-opacity);
+    contain: strict;
+    pointer-events: none;
+}
+
+
+/*
+==> 3. Font <==
+
+  Variable fonts from GitHub's Monaspace v1.400 release, served by jsDelivr
+  (allowed by Vencord). One file per family covers every weight. The
+  browser only downloads a family when something actually uses it.
+*/
+
+@font-face { font-family: "Monaspace Neon";    font-weight: 200 800; font-stretch: 100% 125%; font-display: swap;
+    src: url("https://cdn.jsdelivr.net/gh/githubnext/monaspace@v1.400/fonts/Web%20Fonts/Variable%20Web%20Fonts/Monaspace%20Neon/Monaspace%20Neon%20Var.woff2") format("woff2"); }
+@font-face { font-family: "Monaspace Argon";   font-weight: 200 800; font-stretch: 100% 125%; font-display: swap;
+    src: url("https://cdn.jsdelivr.net/gh/githubnext/monaspace@v1.400/fonts/Web%20Fonts/Variable%20Web%20Fonts/Monaspace%20Argon/Monaspace%20Argon%20Var.woff2") format("woff2"); }
+@font-face { font-family: "Monaspace Xenon";   font-weight: 200 800; font-stretch: 100% 125%; font-display: swap;
+    src: url("https://cdn.jsdelivr.net/gh/githubnext/monaspace@v1.400/fonts/Web%20Fonts/Variable%20Web%20Fonts/Monaspace%20Xenon/Monaspace%20Xenon%20Var.woff2") format("woff2"); }
+@font-face { font-family: "Monaspace Radon";   font-weight: 200 800; font-stretch: 100% 125%; font-display: swap;
+    src: url("https://cdn.jsdelivr.net/gh/githubnext/monaspace@v1.400/fonts/Web%20Fonts/Variable%20Web%20Fonts/Monaspace%20Radon/Monaspace%20Radon%20Var.woff2") format("woff2"); }
+@font-face { font-family: "Monaspace Krypton"; font-weight: 200 800; font-stretch: 100% 125%; font-display: swap;
+    src: url("https://cdn.jsdelivr.net/gh/githubnext/monaspace@v1.400/fonts/Web%20Fonts/Variable%20Web%20Fonts/Monaspace%20Krypton/Monaspace%20Krypton%20Var.woff2") format("woff2"); }
+
+/* Discord reads its fonts from these variables. Emoji/symbols the font
+   lacks fall back to Discord's own fonts. */
+:root,
+.theme-dark,
+.theme-darker,
+.theme-midnight,
+.theme-light {
+    --font-primary: var(--hinno-font), "gg sans", "Noto Sans", sans-serif !important;
+    --font-display: var(--hinno-font), "gg sans", "Noto Sans", sans-serif !important;
+    --font-headline: var(--hinno-font), "gg sans", "Noto Sans", sans-serif !important;
+    --font-code: var(--hinno-font-code), "gg mono", Consolas, monospace !important;
+}
+
+/* Most of Discord's text is sized in rem (relative to this), so this one
+   value scales all of it. !important beats Discord's own setting. */
+html {
+    font-size: var(--hinno-font-size) !important;
+}
+
+/* Chat avatars: 2.5rem = Discord's proportions at our text size, so
+   avatars shrink together with --hinno-font-size. */
+:root {
+    --smaller-avatars-size: 2.5rem;
+}
+
+/* Left column text that Discord sizes in px (so the rule above misses it).
+   Scoped to the channel list and user panel so it stays cheap. */
+.name_TNyK-N,                                            /* channel names */
+.name_TNyK-N *,                                          /* text inside them */
+.sidebarList_pog62O [class*="header_"] [class*="name_"], /* server name at the top */
+.panels_pog62O :is([class*="title_"], [class*="name_"]) { /* user panel: activity, voice, your name */
+    font-size: var(--hinno-sidebar-font-size) !important;
+}
+
+/* User panel boxes above your name (current activity, voice connected,
+   voice buttons): their text sizes aren't reachable by class, so the whole
+   box is scaled down — text, icons and spacing together, keeping the
+   big/small text difference. Your own name row (the last box) is left alone. */
+.panels_pog62O > :not(:last-child) {
+    zoom: var(--hinno-user-panel-scale);
+}
+
+/* Member list: names and the activity line under them */
+.member_Iy0c7A :is([class*="name_"], [class*="text-md"]) {
+    font-size: var(--hinno-sidebar-font-size) !important;
+}
+.member_Iy0c7A :is([class*="subText_"], [class*="text-sm"]) {
+    font-size: calc(var(--hinno-sidebar-font-size) - 2px) !important;
+}
+
+/* Profile bio (profile popout and full profile) */
+.bio_pHGfKY,
+.bio_pHGfKY :is(.markup_ku1OHH, [class*="text-"]) {
+    font-size: var(--hinno-bio-font-size) !important;
+}
+
+/* Channel header: channel name, same size as the left column */
+.title_z_gUBg .titleWrapper_ybUK7Z,
+.title_z_gUBg .titleWrapper_ybUK7Z * {
+    font-size: var(--hinno-sidebar-font-size) !important;
+}
+
+/* Channel header: wider search bar */
+.search_bWCaDq,
+.search_bWCaDq [class*="searchBar"] {
+    width: var(--hinno-search-width) !important;
+    max-width: none !important;
+}
+.search_bWCaDq {
+    flex-shrink: 0 !important; /* don't let the header squeeze it back */
+}
+
+/* Search suggestions popout (filters, history): same width as the bar */
+.container_cbVzxY {
+    width: var(--hinno-search-width) !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+}
+
+/* system24 moves the inbox button into the channel header and reserves room
+   on the right for it plus Discord's own window buttons. Your window buttons
+   are in Windows' title bar, so only reserve room for the header buttons —
+   this pulls the search bar up against the inbox button. */
+.toolbar_ybUK7Z {
+    padding-right: calc(32px * var(--button-count, 1) + (var(--button-count, 1) + 1) * var(--space-xs, 4px)) !important;
+}
+
+/* Panel labels (nav, channels, chat ...): smaller than system24's 16px,
+   still sitting on the panel's top border */
+.guilds_pog62O,
+.panels_pog62O,
+.sidebarList_pog62O,
+.subtitleContainer_z_gUBg,
+.messagesWrapper_8AE1Qq,
+.channelTextArea_z_gUBg,
+.content_z_gUBg > .membersWrap_86es0b,
+.container_86es0b,
+.container_zrUwGA > .container_ybUK7Z,
+.peopleColumn_zrUwGA,
+.nowPlayingColumn_zrUwGA,
+.container_FrbQJp > .container_ybUK7Z,
+.callContainer_hbKzX7 {
+    &::after {
+        font-size: var(--hinno-label-size) !important;
+        line-height: 1 !important;
+        top: calc(var(--hinno-label-size) / -2) !important;
+    }
+}
+
+/* Code blocks: Monaspace's coding ligatures (=> != <= ...) */
+code {
+    font-feature-settings: "calt", "liga", "ss01", "ss02", "ss03", "ss04", "ss05", "ss06", "ss07", "ss08";
+}

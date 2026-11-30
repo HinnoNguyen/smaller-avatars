@@ -1,0 +1,16 @@
+/**
+ * @name Smaller Avatars
+ * @description Smaller chat avatars — reply lines, avatar decorations and message indent shrink to match.
+ * @version 1.0.0
+ * @author Hinno
+ * @source https://github.com/HinnoNguyen/smaller-avatars
+ */
+
+@import url("https://cdn.jsdelivr.net/gh/HinnoNguyen/smaller-avatars@main/smaller-avatars.css");
+
+:root {
+    /*  Chat avatar size
+    /*  -  40px = Discord's default | 32px = a bit smaller | 24px = tiny
+    /*  -  rem values follow your text size: 2.5rem = Discord's proportions at any font size */
+    --smaller-avatars-size: 32px;
+}
