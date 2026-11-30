@@ -30,8 +30,18 @@
     it restyles every element of the app, which is its heaviest part.
   - The picture is one fixed layer with no filter, so scrolling doesn't
     repaint it.
-  - The stored picture is only defined on that layer, not on :root, so it
-    isn't carried through every element of the app.
+*/
+
+/*
+==> Credits <==
+
+  - Layout: system24 by refact0r — https://github.com/refact0r/system24
+    (built on midnight-discord, also by refact0r — https://github.com/refact0r/midnight-discord)
+  - Font: Monaspace by GitHub Next — https://monaspace.githubnext.com
+    (SIL Open Font License, served by jsDelivr)
+  - Background art (seen in my setup and the screenshots): by kazari_tayu —
+    https://x.com/kazari_tayu/status/1684955355540037632
+    The artwork is not included in this file; all rights belong to the artist.
 */
 
 
