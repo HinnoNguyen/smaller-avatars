@@ -39,11 +39,11 @@ Use a `rem` value to make avatars follow your text size. For example, `2.5rem` k
 
 ## Example
 
-[`examples/Hinno.theme.css`](examples/Hinno.theme.css) is a full theme that uses this snippet. It's built on [system24](https://github.com/refact0r/system24) with rounded panels, the Monaspace font and smaller text. Avatars are set to `2.5rem`, so they shrink together with the text.
+My theme **[Hinno](https://github.com/HinnoNguyen/HinnoDiscordTheme)** is a full theme that uses this snippet. It's built on [system24](https://github.com/refact0r/system24) with rounded panels, the Monaspace font and smaller text. Avatars are set to `2.5rem`, so they shrink together with the text.
 
 ![Hinno theme preview](assets/hinno-preview.jpg)
 
-*The background picture in this screenshot is art by [kazari_tayu](https://x.com/kazari_tayu/status/1684955355540037632). It isn't included in the theme. Set `--hinno-background` to a picture URL of your own.*
+*The background picture in this screenshot is art by [@kazari_tayu](https://x.com/kazari_tayu/status/1684955355540037632). It isn't included in the theme. Set `--hinno-background` to a picture URL of your own.*
 
 ## How it works
 
@@ -59,7 +59,7 @@ Discord's own font-size slider switches to fixed avatar sizes below 16px. The sn
 ## Credits
 
 - Background art in the screenshots: by [kazari_tayu](https://x.com/kazari_tayu/status/1684955355540037632). The artwork is not part of this repository, and all rights belong to the artist.
-- The example theme also uses [system24](https://github.com/refact0r/system24) and [midnight-discord](https://github.com/refact0r/midnight-discord) by refact0r, and the [Monaspace](https://monaspace.githubnext.com) font by GitHub Next. See [`examples/Hinno.theme.css`](examples/Hinno.theme.css).
+- The example theme also uses [system24](https://github.com/refact0r/system24) and [midnight-discord](https://github.com/refact0r/midnight-discord) by refact0r, and the [Monaspace](https://monaspace.githubnext.com) font by GitHub Next. See [HinnoDiscordTheme](https://github.com/HinnoNguyen/HinnoDiscordTheme).
 
 ## License
 
