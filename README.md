@@ -2,6 +2,8 @@
 
 <p align="center"><img src="assets/penguin.gif" alt="A small penguin" width="320"></p>
 
+- Check out [my theme](https://github.com/HinnoNguyen/HinnoDiscordTheme) (as an example)
+
 Smaller chat avatars for Discord, done properly: the **reply line, avatar decoration and message indent shrink with the avatar**, so nothing ends up misaligned.
 
 | Before | After |
